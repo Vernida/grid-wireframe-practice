@@ -57,3 +57,67 @@ footer {
     padding: 1rem;
     font-size: 2rem;
 }
+
+.content {
+    display: none;
+}
+
+/* Adding a Media Query */
+
+@media screen and (min-width:768px) {
+    
+
+    .grid-container {
+        grid-template-columns: 1fr 3fr 1fr;
+        grid-template-areas:
+            "header header header"
+            "aside-left article aside-right"
+            "footer footer footer";
+    }
+
+    .header {
+        grid-area: header;
+    }
+
+    .aside.top {
+        grid-area: aside-left;
+    }
+
+    .article-container {
+        grid-area: article;
+        min-height: 300px;
+    }
+
+    .article-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .column-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: auto;
+    }
+
+    .column {
+        flex: 1
+    }
+
+    .aside.bottom {
+        grid-area: aside-right;
+    }
+
+    .footer {
+        grid-area: footer;
+    }
+
+    .content {
+        display: inline;
+        font-size: 2rem;
+    }
+
+}
